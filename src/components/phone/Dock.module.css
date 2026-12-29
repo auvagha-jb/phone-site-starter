@@ -7,5 +7,4 @@
   justify-content: center;
   gap: var(--between);
   padding: var(--dock-top) var(--edge) var(--dock-bottom);
-  border-top: 1.5px solid var(--line);
 }
