@@ -1,0 +1,17 @@
+.icon {
+  display: block;
+  flex: none;
+}
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+  background: var(--tile);
+  color: var(--glyph);
+}
+/* A line around a logo that is smaller than its tile, so the tile shows on a ground of the same colour. */
+.edge {
+  box-shadow: inset 0 0 0 1px var(--line);
+}

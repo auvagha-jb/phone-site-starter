@@ -1,0 +1,52 @@
+.screen {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  /* For a wallpaper, put a picture here in place of the colour. The clock and the hint are white, so keep it dark. */
+  background: var(--night);
+  color: #fff;
+  transform: translateY(var(--lift, 0));
+  /* Dropping back after a pull that was let go early. */
+  transition: transform 0.2s;
+}
+.screen[data-held] {
+  transition: none;
+}
+.lock {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 0 0 calc(22px + env(safe-area-inset-bottom));
+  border: 0;
+  background: transparent;
+  color: inherit;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.lock:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -8px;
+}
+.hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.handle {
+  width: 130px;
+  height: 5px;
+  border-radius: 3px;
+  background: #fff;
+}

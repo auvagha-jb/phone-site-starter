@@ -1,0 +1,11 @@
+/* The sizes that the dock shares with home are in App.module.css. */
+.dock {
+  flex: none;
+  display: grid;
+  /* Four apps line up with the columns on home. Fewer sit in the middle. */
+  grid: auto / auto-flow var(--column);
+  justify-content: center;
+  gap: var(--between);
+  padding: var(--dock-top) var(--edge) var(--dock-bottom);
+  border-top: 1.5px solid var(--line);
+}

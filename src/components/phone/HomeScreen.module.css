@@ -1,0 +1,13 @@
+/* The sizes that home shares with the dock are in App.module.css. */
+.home {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.apps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 4.5cqh - 14px, 24px) var(--between);
+  padding: clamp(10px, 4.5cqh - 14px, 24px) var(--edge);
+}

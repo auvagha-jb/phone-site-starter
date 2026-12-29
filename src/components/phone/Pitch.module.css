@@ -1,0 +1,14 @@
+.pitch {
+  margin: auto 0;
+  max-width: 440px;
+}
+.name {
+  font-size: clamp(44px, 5vw, 68px);
+  font-weight: 700;
+  line-height: 1;
+}
+.role {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 20px;
+}

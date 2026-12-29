@@ -1,0 +1,104 @@
+/* On a real phone the site fills the screen. */
+.handheld {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Home, the open page and the dock. */
+.screen {
+  container-type: size;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/*
+ * Home and the dock share four columns, sized from the phone's screen. Every app sits in one of them.
+ * --edge: from the side of the screen to the first column. --between: from one column to the next.
+ */
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* A page's own bar sits close under the top bar. */
+  --page-top: 2px;
+  --width: min(100cqw, 480px);
+  --margin: clamp(10px, 10cqw - 23.2px, 16px);
+  --edge: calc((100cqw - var(--width)) / 2 + var(--margin));
+  --between: clamp(5px, 8.6cqw - 23.6px, 10px);
+  --column: calc((var(--width) - 2 * var(--margin) - 3 * var(--between)) / 4);
+  --icon: min(clamp(54px, 6.4cqh + 11.5px, 64px), var(--column) - 20px);
+  --dock-top: clamp(10px, 2.2cqh - 4.6px, 14px);
+  --dock-bottom: max(clamp(12px, 6.4cqh - 29px, 24px), 12px + env(safe-area-inset-bottom));
+}
+/* Everything above the dock. */
+.view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* On a laptop the phone sits beside the reading panel. */
+.desk {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: auto minmax(0, 700px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 6vw, 96px);
+  padding: 0 clamp(24px, 4vw, 64px);
+}
+.phone {
+  --phone-height: min(868px, 100dvh - 40px);
+  position: relative;
+  width: clamp(350px, var(--phone-height) * 0.475, 410px);
+  height: var(--phone-height);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 9px solid var(--frame);
+  border-radius: 52px;
+  background: var(--ground);
+}
+/* Otherwise the light ground shows as a hairline inside the frame's corners. */
+.phone[data-locked] {
+  background: var(--night);
+}
+/* Starts level with the phone. Text scrolls to the window's edge, and short pages end level with the phone. */
+.reader {
+  --page-end: max(20px, (100dvh - 868px) / 2);
+  position: relative;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.toasts {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(140px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.toast {
+  padding: 11px 18px;
+  border-radius: 14px;
+  background: var(--text);
+  color: var(--ground);
+  font-size: 15px;
+  font-weight: 600;
+}

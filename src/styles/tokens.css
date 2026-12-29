@@ -1,0 +1,38 @@
+/* Every colour, and the font. Check contrast if you change them. */
+:root {
+  color-scheme: light;
+  --ground: #ffffff;
+  --text: #14171f;
+  --muted: #565d6b;
+  --line: #e1e5ea;
+  /* Icons: the tile, and the lines drawn on it. */
+  --tile: #e6e6e6;
+  --glyph: #5f5f5f;
+  --frame: #14171f;
+  --night: #111418;
+  /* The device's own font. To use another, add its files and put its name first. */
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ground: #111418;
+    --text: #f2f4f7;
+    --muted: #a3abb8;
+    --line: #2a3038;
+    --tile: #2e2f31;
+    --glyph: #b3b3b3;
+    --frame: #2a3038;
+  }
+}
+/* The same dark values, for visitors who switch to dark on the phone. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #111418;
+  --text: #f2f4f7;
+  --muted: #a3abb8;
+  --line: #2a3038;
+  --tile: #2e2f31;
+  --glyph: #b3b3b3;
+  --frame: #2a3038;
+}
