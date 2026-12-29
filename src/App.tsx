@@ -23,7 +23,6 @@ export function App() {
   const nav = useNav()
   const locked = useLocked()
   const wide = useMedia(WIDE)
-  useTheme(locked)
 
   const [toast, setToast] = useState<{ text: string; id: number } | null>(null)
   const notify = useCallback((text: string) => setToast({ text, id: Date.now() }), [])
@@ -39,6 +38,7 @@ export function App() {
   /** What is on the phone: the lock screen, home or a page. */
   const view = useCrossFade(locked ? 'lock' : (openApp ?? 'home'))
   const page = isPageId(view) ? view : null
+  useTheme(locked, view === 'lock')
 
   // Arriving home puts keyboard focus on its title. After Back, it returns to the icon that opened the page.
   const lastPage = useRef<PageId | null>(null)

@@ -122,3 +122,51 @@ test('with less motion it locks and unlocks at once', async ({ page }) => {
   await expect(page.getByTestId('lock')).toHaveCount(0, { timeout: 200 })
   await expect(home(page)).toBeFocused()
 })
+
+test.describe('the page behind it, in light mode', () => {
+  test.use({ colorScheme: 'light' })
+  const NIGHT = 'rgb(17, 20, 24)'
+  const WHITE = 'rgb(255, 255, 255)'
+  const TABLET = { width: 820, height: 1180 }
+  const LAPTOP = { width: 1366, height: 768 }
+  const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    test(`is dark beside the lock screen on a tablet, and light once unlocked, with motion: ${reducedMotion}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion })
+      await page.setViewportSize(TABLET)
+      await page.goto('/')
+      // The lock screen is narrower than the window, so the page shows on both sides.
+      expect((await lock(page).boundingBox())!.x).toBeGreaterThan(0)
+      expect(await ground(page)).toBe(NIGHT)
+      await unlock(page)
+      expect(await ground(page)).toBe(WHITE)
+      await button(page, 'Lock').click()
+      await expect(lock(page)).toBeVisible()
+      expect(await ground(page)).toBe(NIGHT)
+    })
+  }
+
+  test('starts as it will stay, before the site has loaded', async ({ page }) => {
+    await page.route(/\.js$/, (route) => route.abort())
+    await page.setViewportSize(TABLET)
+    await page.goto('/')
+    expect(await ground(page)).toBe(NIGHT)
+    await page.setViewportSize(LAPTOP)
+    await page.reload()
+    expect(await ground(page)).toBe(WHITE)
+    await page.setViewportSize(TABLET)
+    await page.evaluate(() => sessionStorage.setItem('phone.unlocked', 'yes'))
+    await page.reload()
+    expect(await ground(page)).toBe(WHITE)
+  })
+
+  test('stays light round the phone on a laptop, and follows the window when it is made narrow', async ({ page }) => {
+    await page.setViewportSize(LAPTOP)
+    await page.goto('/')
+    await expect(lock(page)).toBeVisible()
+    expect(await ground(page)).toBe(WHITE)
+    await page.setViewportSize(TABLET)
+    await expect.poll(() => ground(page)).toBe(NIGHT)
+  })
+})

@@ -52,7 +52,7 @@ If you remove a page that people have links to, add its old address to `movedPag
 
 - **Colours and font:** `src/styles/tokens.css`. The site uses the device's own font. The dark colours are listed twice, once for the device's setting and once for the visitor's choice, so change both.
 - **Icons:** `src/content/icons.ts`. They come from [Lucide](https://lucide.dev/icons), in plain grey so they are easy to replace. Their colours are `--tile` and `--glyph` in `tokens.css`.
-- **Lock screen:** `src/components/lock`. It is plain on purpose, so this is a good place for something of your own. To add a wallpaper, change `background` in `LockScreen.module.css`.
+- **Lock screen:** `src/components/lock`. It is plain on purpose, so this is a good place for something of your own. To add a wallpaper, change `background` in `LockScreen.module.css`. On a tablet, the page beside it is `--night` in `tokens.css`.
 - **Animation:** screens change with the browser's own cross-fade, from `src/lib/crossFade.ts`. To change it, style `::view-transition-old(root)` and `::view-transition-new(root)`. Older browsers, and visitors who ask for reduced motion, get instant changes.
 
 ## How it works

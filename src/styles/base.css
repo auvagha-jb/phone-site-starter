@@ -19,6 +19,9 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
+[data-locked] > body {
+  background: var(--night);
+}
 #root {
   height: 100%;
 }

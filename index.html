@@ -16,6 +16,11 @@
         var theme = localStorage.getItem('phone.theme')
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
       } catch (e) {}
+      // The lock screen is dark, so the page starts dark too, except on a laptop. That size is WIDE in src/lib/media.ts.
+      try {
+        if (sessionStorage.getItem('phone.unlocked') !== 'yes' && !matchMedia('(min-width: 900px) and (min-height: 480px)').matches)
+          document.documentElement.dataset.locked = ''
+      } catch (e) {}
     </script>
   </head>
   <body>
