@@ -52,8 +52,29 @@ If you remove a page that people have links to, add its old address to `movedPag
 
 - **Colours and font:** `src/styles/tokens.css`. The site uses the device's own font. The dark colours are listed twice, once for the device's setting and once for the visitor's choice, so change both.
 - **Icons:** `src/content/icons.ts`. They come from [Lucide](https://lucide.dev/icons), in plain grey so they are easy to replace. Their colours are `--tile` and `--glyph` in `tokens.css`.
-- **Lock screen:** `src/components/lock`. It is plain on purpose, so this is a good place for something of your own. To add a wallpaper, change `background` in `LockScreen.module.css`. On a tablet, the page beside it is `--night` in `tokens.css`.
+- **Lock screen:** `src/components/lock`. It is plain on purpose, so this is a good place for something of your own, such as [a picture made of code or text](#make-a-lock-screen-picture). On a tablet, the page beside it is `--night` in `tokens.css`.
 - **Animation:** screens change with the browser's own cross-fade, from `src/lib/crossFade.ts`. To change it, style `::view-transition-old(root)` and `::view-transition-new(root)`. Older browsers, and visitors who ask for reduced motion, get instant changes.
+
+### Make a lock screen picture
+
+These tools turn a photo into a picture that looks made of code or text:
+
+- **[Code Portrait](https://github.com/Bkitay/code-portrait):** types real, syntax-coloured source code, with the brightness taken from your photo. Saves JPG or GIF. Open its `index.html` in a browser, or use the [live demo](https://bkitay.github.io/code-portrait/).
+- **[TypoArt](https://typoart.app/):** has Grid, Words and Flow modes. Your photo stays in the browser.
+- **[Word Portrait Maker](https://madegooddesigns.com/tools/word-portrait/):** fills a photo with your own text, such as pasted code. Saves SVG or PNG.
+- **[Pic2ASCII](https://pic2ascii.com/):** turns a photo into ASCII characters. Saves text only, so take a screenshot to use it as a picture.
+- **[Image2ASCII](https://www.image2ascii.org/):** has a choice of character sets, density and colour. Saves PNG.
+- **[Fontff Text Portrait Generator](https://fontff.com/symbols/text-portrait-generator/):** has 11 character sets, or use your own characters. Saves text, PNG or HTML.
+
+If your picture is already stored as code, [Bitmap Array to Image Converter](https://www.teachmemicro.com/lcd-bitmap-converter-online/bitmap-array-to-image/) turns C, Arduino, XBM and RGB565 arrays back into a picture.
+
+To use the picture, make a `src/assets` folder, save the picture there as `lock-screen.png`, and change `background` in `src/components/lock/LockScreen.module.css`:
+
+```css
+background: var(--night) url('../../assets/lock-screen.png') center / cover;
+```
+
+Choose a tall, dark picture. The clock and the unlock hint are white and sit on top of it.
 
 ## How it works
 
